@@ -1,0 +1,69 @@
+<!-- ============================================================
+  SsoCallbackComponent Template
+  Organismo: Pantalla de resultado del flujo SSO
+  Metodología BEM: Bloque 'sso-callback'
+  ============================================================ -->
+
+<main class="sso-callback">
+  <div class="sso-callback__card">
+
+    <!-- Logo -->
+    <img class="sso-callback__logo" src="assets/images/logos/Logo-RD.svg" alt="Realdooh" />
+
+    <!-- ========================================================
+      Estado: Cargando (procesando el código SSO)
+      ======================================================== -->
+    <div class="sso-callback__state sso-callback__state--loading" *ngIf="state === 'loading'">
+      <mat-spinner class="sso-callback__spinner" diameter="48" id="sso-loading-spinner"></mat-spinner>
+      <h1 class="sso-callback__title">Validando autenticación SSO...</h1>
+      <p class="sso-callback__subtitle">Por favor, espera un momento.</p>
+    </div>
+
+    <!-- ========================================================
+      Estado: Éxito
+      ======================================================== -->
+    <div class="sso-callback__state sso-callback__state--success" *ngIf="state === 'success'" role="status"
+      id="sso-success">
+      <div class="sso-callback__icon-wrapper sso-callback__icon-wrapper--success">
+        <mat-icon class="sso-callback__icon">check_circle</mat-icon>
+      </div>
+      <h1 class="sso-callback__title">¡Autenticación exitosa!</h1>
+      <p class="sso-callback__subtitle">{{ successMessage }}</p>
+
+      <!-- Muestra info del token si está disponible -->
+      <div class="sso-callback__info" *ngIf="authData" id="sso-auth-data">
+        <p class="sso-callback__info-item" *ngIf="authData.message">
+          <strong>Mensaje:</strong> {{ authData.message }}
+        </p>
+        <p class="sso-callback__info-item" *ngIf="authData.accessToken">
+          <strong>Token generado correctamente</strong>
+        </p>
+      </div>
+
+      <a class="sso-callback__btn sso-callback__btn--primary" href="/" id="sso-go-home-btn">
+        IR AL INICIO
+      </a>
+    </div>
+
+    <!-- ========================================================
+      Estado: Error
+      ======================================================== -->
+    <div class="sso-callback__state sso-callback__state--error" *ngIf="state === 'error'" role="alert" id="sso-error">
+      <div class="sso-callback__icon-wrapper sso-callback__icon-wrapper--error">
+        <mat-icon class="sso-callback__icon">error_outline</mat-icon>
+      </div>
+      <h1 class="sso-callback__title">Error de autenticación</h1>
+      <p class="sso-callback__subtitle">{{ errorMessage }}</p>
+
+      <a class="sso-callback__btn sso-callback__btn--secondary" href="/" id="sso-retry-btn">
+        VOLVER AL LOGIN
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Footer con logos -->
+  <footer class="sso-callback__footer">
+    <img class="sso-callback__footer-logo" src="assets/images/logos/Econocom.svg" alt="Econocom Products & Solutions" />
+  </footer>
+</main>

@@ -1,0 +1,69 @@
+// =============================================================================
+// styles.scss — Hoja de estilos global
+// Estructura ITCSS (Inverted Triangle CSS)
+// Orden de importación: de mayor especificidad → menor especificidad
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 0 — WEBFONTS
+// Google Fonts: Lato (400 regular, 700 bold) — fuente del proyecto
+// Material Icons para mat-icon de Angular Material
+// -----------------------------------------------------------------------------
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+// -----------------------------------------------------------------------------
+// 1 — SETTINGS (Variables globales: colores, tipografía, espaciado)
+// Deben importarse primero porque los demás archivos pueden usarlas
+// -----------------------------------------------------------------------------
+@import "assets/scss/1-settings/variables";
+
+// -----------------------------------------------------------------------------
+// 3 — TOOLS (Mixins y funciones SCSS reutilizables)
+// -----------------------------------------------------------------------------
+@import "assets/scss/3-tools/breakpoints";
+@import "assets/scss/3-tools/notouch-hover";
+@import "assets/scss/3-tools/fluid-type";
+@import "assets/scss/3-tools/nth-child";
+
+// -----------------------------------------------------------------------------
+// 4 — GENERIC (Reset y normalización del navegador)
+// Afectan a los elementos HTML más básicos, sin clases
+// -----------------------------------------------------------------------------
+@import "assets/scss/4-generic/normalize";
+@import "assets/scss/4-generic/reset";
+
+// -----------------------------------------------------------------------------
+// ANGULAR MATERIAL THEME
+// Debe importarse después del reset para que los overrides funcionen
+// -----------------------------------------------------------------------------
+@import "assets/scss/custom-material-theme";
+@import "assets/scss/material-overrides";
+
+// -----------------------------------------------------------------------------
+// 7 — COMPONENTS (Estilos de componentes — Atomic Design)
+// Organismos, moléculas y átomos específicos de la aplicación
+// -----------------------------------------------------------------------------
+@import "assets/scss/7-components/login";
+
+// -----------------------------------------------------------------------------
+// ESTILOS BASE GLOBALES
+// Afectan a html y body para establecer el layout raíz de la app
+// -----------------------------------------------------------------------------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: $font-stack;
+  background-color: $background-primary;
+  color: $neutral-20;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

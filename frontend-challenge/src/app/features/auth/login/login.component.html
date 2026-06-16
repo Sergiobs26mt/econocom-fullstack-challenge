@@ -1,0 +1,176 @@
+<!-- ============================================================
+  LoginComponent Template
+  Organismo: Página de login de dos columnas replicando Login.png
+  Metodología BEM: Bloque 'login-page', elementos '__*', modificadores '--*'
+  ============================================================ -->
+
+<main class="login-page">
+
+  <!-- ======================================================
+    COLUMNA IZQUIERDA: Ilustración decorativa
+    ====================================================== -->
+  <section class="login-page__left" aria-hidden="true">
+    <img
+      class="login-page__illustration"
+      src="assets/images/login.svg"
+      alt="Ilustración de desarrollo de software"
+    />
+  </section>
+
+  <!-- ======================================================
+    COLUMNA DERECHA: Formulario de autenticación
+    ====================================================== -->
+  <section class="login-page__right">
+    <div class="login-page__content">
+
+      <!-- Logo principal de la aplicación -->
+      <img
+        class="login-page__logo"
+        src="assets/images/logos/Logo-RD.svg"
+        alt="Realdooh"
+      />
+
+      <!-- Título del formulario -->
+      <h1 class="login-page__title">Inicia sesión en tu cuenta</h1>
+
+      <!-- ======================================================
+        Formulario reactivo de login
+        ====================================================== -->
+      <form
+        class="login-page__form"
+        [formGroup]="loginForm"
+        (ngSubmit)="onSubmit()"
+        novalidate
+        id="login-form"
+      >
+
+        <!-- Átomo: Campo de correo electrónico -->
+        <mat-form-field
+          class="login-page__field"
+          appearance="outline"
+          id="email-field"
+        >
+          <input
+            matInput
+            type="email"
+            formControlName="email"
+            placeholder="Correo electrónico"
+            autocomplete="email"
+            id="email-input"
+          />
+          <!-- Mensajes de error de validación -->
+          <mat-error *ngIf="emailControl?.hasError('required')">
+            El correo electrónico es obligatorio.
+          </mat-error>
+          <mat-error *ngIf="emailControl?.hasError('email')">
+            Introduce un correo electrónico válido.
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Átomo: Campo de contraseña con toggle de visibilidad -->
+        <mat-form-field
+          class="login-page__field"
+          appearance="outline"
+          id="password-field"
+        >
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            formControlName="password"
+            placeholder="Contraseña"
+            autocomplete="current-password"
+            id="password-input"
+          />
+          <!-- Botón de toggle mostrar/ocultar contraseña -->
+          <button
+            matSuffix
+            mat-icon-button
+            type="button"
+            class="login-page__toggle-password"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="hidePassword ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+            id="toggle-password-btn"
+          >
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="passwordControl?.hasError('required')">
+            La contraseña es obligatoria.
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Área de feedback: error del backend renderizado en la UI -->
+        <div
+          class="login-page__feedback login-page__feedback--error"
+          *ngIf="errorMessage"
+          role="alert"
+          id="error-message"
+        >
+          <mat-icon class="login-page__feedback-icon">error_outline</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+        <!-- Área de feedback: éxito -->
+        <div
+          class="login-page__feedback login-page__feedback--success"
+          *ngIf="successMessage"
+          role="status"
+          id="success-message"
+        >
+          <mat-icon class="login-page__feedback-icon">check_circle_outline</mat-icon>
+          <span>{{ successMessage }}</span>
+        </div>
+
+        <!-- Átomo: Botón primario ENTRAR -->
+        <!-- Deshabilitado si el formulario es inválido o hay una petición en curso -->
+        <button
+          mat-raised-button
+          class="login-page__btn login-page__btn--primary"
+          type="submit"
+          [disabled]="loginForm.invalid || isLoading"
+          id="submit-btn"
+        >
+          <span *ngIf="!isLoading">ENTRAR</span>
+          <mat-spinner *ngIf="isLoading" diameter="20" color="accent"></mat-spinner>
+        </button>
+
+      </form>
+
+      <!-- Separador de métodos de acceso alternativos -->
+      <p class="login-page__divider-text">Otras formas de acceso:</p>
+
+      <!-- Átomo: Botón SSO -->
+      <button
+        mat-stroked-button
+        class="login-page__btn login-page__btn--sso"
+        type="button"
+        (click)="onSsoLogin()"
+        id="sso-btn"
+      >
+        ENTRAR CON SSO
+      </button>
+
+      <!-- Enlace de registro -->
+      <p class="login-page__register-text">
+        ¿No tienes cuenta?
+        <a class="login-page__register-link" href="#" id="register-link">Regístrate</a>
+      </p>
+
+    </div>
+
+    <!-- Footer de la columna derecha con logos e idioma -->
+    <footer class="login-page__footer">
+      <div class="login-page__footer-lang">
+        <mat-icon class="login-page__footer-icon">language</mat-icon>
+        <span>IDIOMA: ES</span>
+        <mat-icon class="login-page__footer-icon login-page__footer-icon--arrow">expand_more</mat-icon>
+      </div>
+      <img
+        class="login-page__footer-logo"
+        src="assets/images/logos/Econocom.svg"
+        alt="Econocom Products & Solutions"
+      />
+    </footer>
+
+  </section>
+
+</main>

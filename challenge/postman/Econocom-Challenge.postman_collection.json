@@ -1,0 +1,106 @@
+{
+  "info": {
+    "_postman_id": "d6f2a2cf-8d15-4c68-9e5c-8f0f7de5b6c1",
+    "name": "Econocom Challenge",
+    "description": "Colección para probar el backend de autenticación: login tradicional y SSO simulado.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login tradicional",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login con usuario hardcodeado. Devuelve accessToken y refreshToken si las credenciales son correctas."
+          }
+        },
+        {
+          "name": "Iniciar SSO simulado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/sso",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "sso"
+              ]
+            },
+            "description": "Simula el inicio del flujo SSO y responde con una redirección 302."
+          }
+        },
+        {
+          "name": "Callback SSO simulado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/sso/callback?code={{ssoCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "sso",
+                "callback"
+              ],
+              "query": [
+                {
+                  "key": "code",
+                  "value": "{{ssoCode}}"
+                }
+              ]
+            },
+            "description": "Simula la vuelta del proveedor SSO. Con el code válido devuelve tokens."
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "email",
+      "value": "admin@econocom.com"
+    },
+    {
+      "key": "password",
+      "value": "Admin1234!"
+    },
+    {
+      "key": "ssoCode",
+      "value": "SIMULATED-SSO-CODE-2026"
+    }
+  ]
+}

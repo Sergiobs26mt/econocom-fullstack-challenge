@@ -1,0 +1,20 @@
+// =============================================================================
+// LoginComponent Styles
+// Nivel: Organism (Atomic Design)
+// Scope: Estilos de layout propios del componente.
+// Los estilos de átomos y moléculas reutilizables están en:
+// assets/scss/7-components/_login.scss (importado globalmente)
+// =============================================================================
+
+// Importa las variables globales para usarlas en este scope
+@import '../../../../assets/scss/1-settings/variables';
+
+// El bloque principal .login-page y sus estilos globales están en _login.scss.
+// Este archivo aplica ajustes específicos del componente si los hubiera.
+
+// Override: quitar el padding de host para que el layout ocupe 100%
+:host {
+  display: block;
+  height: 100vh;
+  width: 100%;
+}
